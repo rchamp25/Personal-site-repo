@@ -9,7 +9,7 @@
 title: "NailsByGabs"
 summary: "A booking and portfolio site for a solo GelX nail artist."
 kind: personal
-problem: "A solo nail artist needed one place to show her work and let clients book appointments on a schedule she controls. A third-party booking embed was more than the business needed, so booking had to be built in."
+problem: "A solo nail artist needed one place to show off her work and let clients book on a schedule she controls. A third-party booking embed was more than the business needed, so I built booking right into the site."
 role: Full-Stack Developer
 start: "2026-06"
 stack: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL", "Resend", "Google Calendar API", "Cloudflare Turnstile", "GitHub Actions", "Vercel"]
@@ -29,10 +29,9 @@ image:
 placeholder: false
 ---
 
-NailsByGabs started as a marketing site with a third-party booking embed and grew into a custom appointment platform with a loyalty program, owner tools, and seasonal themes. It is built on the Next.js App Router, mostly server-rendered with Server Components and Server Actions, with Supabase for accounts and data.
+NailsByGabs started as a marketing site with a third-party booking embed. It grew into a custom booking platform with a loyalty program, tools for the owner, and seasonal themes. It runs on Next.js, with Supabase handling accounts and data.
 
-- **Booking:** clients sign in with a verified email and book open slots on a week and month calendar, always shown in the salon's time zone. PostgreSQL functions run every booking, so two clients can never take the same slot, each client holds at most three upcoming bookings, and members-only times stay reserved for loyalty members until 24 hours before.
-- **Owner tools:** the owner manages slots and loyalty members, books clients who have no account, edits the services, cuticle oil, and gallery pages in place, and follows bookings on an analytics dashboard built on an event log. Every appointment change syncs to the owner's Google Calendar.
-- **Email:** confirmations, cancellations, change notices, loyalty welcomes, and reminders 48 hours ahead, sent through Resend in the site's active theme colors, with reminders run by a daily Vercel cron job. A failed email never undoes a booking.
-- **Security:** row-level security limits each client to their own profile and bookings, Cloudflare Turnstile guards sign-up and sign-in, and a local attack script probes the API as a visitor, a client, and a member. GitHub Actions lints, type-checks, builds, and audits dependencies on every push.
-- **Portfolio and themes:** a gallery filtered by style tags, with a lightbox and a featured carousel, served as WebP from an image pipeline that cut 238 MB of photos to 9.4 MB and strips their metadata. The owner switches between three color themes and seasonal Halloween and Thanksgiving themes that switch back on a schedule.
+- **Booking:** clients sign in with a verified email and pick an open slot on a week or month calendar. The database runs every booking, so two clients can never grab the same slot, and members-only times stay held for loyalty members until 24 hours before.
+- **Owner tools:** the owner manages slots and loyalty members, edits the services and gallery pages right on the site, and follows bookings on a dashboard. Every appointment change syncs to her Google Calendar, and clients get confirmations and reminders by email.
+- **Locked down:** row-level security keeps each client to their own bookings, Cloudflare Turnstile guards sign-in, and GitHub Actions checks and builds every push.
+- **Gallery and themes:** a gallery filtered by style, served from an image pipeline that shrank 238 MB of photos to 9.4 MB. The owner can swap between three color themes, plus Halloween and Thanksgiving themes that switch back on a schedule.

@@ -7,7 +7,7 @@
 title: "IdleShapes"
 summary: "A physics idle game for Windows where bouncing shapes shatter procedurally generated glass."
 kind: personal
-problem: "An idle game lives on endless levels and on progress that keeps building while you're away. IdleShapes needed levels that never run out, a game that keeps playing in the background, and updates that reach players without running a server."
+problem: "An idle game lives on endless levels and on progress that keeps building while you're away. I wanted levels that never run out, a game that keeps playing in the background, and updates that reach players without running a server."
 role: Solo Developer
 start: "2026-02"
 stack: ["TypeScript", "React", "Matter.js", "d3-delaunay", "Electron", "Vite", "Tailwind CSS", "Vitest", "GitHub Actions"]
@@ -15,17 +15,13 @@ repo: https://github.com/rchamp25/IdleShapes
 download: https://github.com/rchamp25/IdleShapes/releases/latest
 featured: true
 order: 3
-# No screenshots exist yet; Ross may add some. The app icon (public/icon.ico in
-# the repo) could be shown as a logo instead.
-image:
-  kind: screenshot
+# No image (Ross, 2026-12-12): no plate renders. Add an image block with src and alt to show one.
 placeholder: false
 ---
 
-IdleShapes is a Windows idle game built on a real 2D physics engine. Triangles, squares, and every shape up to decagons ricochet around an arena and chip away at a field of glass shards; every hit earns money for more shapes, more power, and auras. It was prototyped and shipped over two days in February 2026, then hardened and open-sourced as v1.2.7 in October 2026. The game engine is plain TypeScript on Matter.js, with React drawing the interface on top.
+IdleShapes is a Windows idle game built on a real 2D physics engine. Shapes from triangles up to decagons ricochet around an arena and chip away at a field of glass shards, and every hit earns money for more shapes, more power, and auras. I prototyped and shipped it over two days in February 2026, then cleaned it up and open-sourced it as v1.2.7 in October.
 
-- **Endless levels:** each level is a seeded Voronoi diagram (d3-delaunay) smoothed with a pass of Lloyd's relaxation, so the shards come out evenly sized and a given level always looks the same.
-- **Physics that never naps:** a fixed 144-steps-per-second loop runs on its own timer, separate from the screen's frame rate, so the game keeps playing at full speed while minimized, and shapes never lose energy or get stuck on walls.
-- **Auras, lasers, and a Star Map:** an aura links every pair of a shape with a damaging laser, checked 20 times a second against every shard edge it crosses, and 2×2 clusters on a 10×10 Star Map stack global damage bonuses.
-- **Updates itself, keeps your saves:** an Electron installer pulls new versions from GitHub Releases in the background (12 releases so far), and versioned save data is migrated on load so no update wipes anyone's progress.
-- **Hardened for release:** split a 1,000-line engine into 10 focused modules, turned on TypeScript strict mode, added 38 unit tests and a GitHub Actions pipeline, and took `npm audit` from 32 findings to 0.
+- **Endless levels:** each level is a seeded Voronoi diagram, smoothed so the shards come out evenly sized, and a given level always looks the same.
+- **Physics that never naps:** the physics runs on its own timer, apart from the screen's frame rate, so the game keeps playing at full speed even while minimized.
+- **Updates itself, keeps your saves:** the installer pulls new versions from GitHub Releases in the background, and old saves are upgraded on load so no update wipes your progress.
+- **Cleaned up for release:** I split a 1,000-line engine into 10 modules, turned on TypeScript strict mode, added 38 unit tests, and took `npm audit` from 32 findings to 0.

@@ -5,23 +5,20 @@
 title: "Personal Site"
 summary: "This site: a dark lab-notebook portfolio built with Astro."
 kind: personal
-problem: "A single home for school and personal projects, experience, and contact details that stays fast, reads well on any screen, and is easy to update as new work arrives."
+problem: "I wanted one home for my school and personal projects, experience, and contact details that stays fast, reads well on any screen, and is easy to update as new work comes in."
 role: Full-Stack Developer
 start: "2026-09"
 stack: ["Astro", "TypeScript", "Tailwind CSS", "View Transitions", "Canvas 2D", "Vercel"]
 # Not on Home's Highlights (Ross, 2026-10-03); still on /projects.
 featured: false
 order: 5
-# The site's branding logo; Ross will supply it. Add src and alt then.
-image:
-  kind: logo
+# No image (Ross, 2026-12-12): no plate renders. Add an image block with src and alt to show one.
 placeholder: false
 ---
 
-A static Astro site in strict TypeScript, deployed on Vercel with a custom domain on Cloudflare DNS. Everything it says lives in Markdown and YAML content collections checked by a schema, so a half-filled entry fails the build instead of shipping.
+I built this site with Astro and strict TypeScript, and it's hosted on Vercel at its own domain. Everything it says lives in Markdown and YAML files checked against a schema, so a half-filled entry breaks the build instead of going live.
 
-- **Design system:** a warm-black "lab notebook" palette with one oxide accent, set as Tailwind CSS v4 tokens, and three self-hosted typefaces (Instrument Serif, Newsreader, IBM Plex Mono).
-- **Motion:** client-side page transitions where the header and footer hold still while the content rises out and in; a shared-element morph that carries a project's title from its row into its page; a running section index with progress that follows the scroll through CSS scroll-driven animations; and one-time reveals as sections enter the view.
-- **Graphite dust:** a hand-written canvas background of fine specks that the cursor or a finger brushes aside and scrolling stirs, about 0.2ms of script per frame, with a watchdog that switches it off on devices that can't keep up.
-- **Accessibility:** WCAG 2.2 AA contrast, a skip link, visible keyboard focus, and full support for reduced motion, checked with axe on every page.
-- **Delivery:** responsive AVIF and WebP images, a sitemap, social preview cards, and cookie-free analytics.
+- **Lab notebook look:** a warm-black palette with one oxide accent, set as Tailwind CSS v4 tokens, and three self-hosted typefaces.
+- **Motion:** page transitions where the header and footer hold still while the content rises out and in, and a project's title that carries over from its row into its own page.
+- **Graphite dust:** the field of fine specks behind this text, hand-written on a canvas. Your cursor or finger brushes it aside, scrolling stirs it, and it switches itself off on devices that can't keep up.
+- **Accessibility:** WCAG 2.2 AA contrast, visible keyboard focus, and full support for reduced motion, checked with axe on every page.

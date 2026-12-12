@@ -20,7 +20,7 @@ None.
 ### Next
 
 - Waiting on Ross: a polished, more technical MixTwin before it returns to the site (the file is marked NEEDS REWRITE and `hidden: true`), The Home photo is settled: Ross wants it big and dominant, not pinned while scrolling (2026-10-02). Ross runs `git rm --cached` on the originals (see the 2026-10-02 log). Excluded at Ross's instruction: TOPSoccer (not started), the AP Water Quality project (first on the technical resume), the technical skills list (outdated).
-- Waiting on Ross: the plate images: IdleShapes, and yumyum.io screenshots and the Personal Site logo (IdleShapes' app icon, `public/icon.ico` in its repo, could be its logo instead) (put them in `src/content/images/projects/` and add `src` and `alt` to each entry's `image`). Delete placeholder entries as real ones arrive.
+- Project images are optional: IdleShapes, yumyum.io, Personal Site, and BingMCP have no `image` and show no plate (Ross, 2026-12-12). To add one later, put the file in `src/content/images/projects/` and add an `image` block with `kind`, `src`, and `alt`.
 - Ross to enable Web Analytics in Vercel if not done; set the `www` redirect to 308.
 - PLAN.md task 13 (performance) stays deferred until Ross asks.
 - Not chosen in the visual pass (do not build unless asked): notebook grid, display-size type, footer signature, project hover previews, live readouts.
@@ -642,3 +642,24 @@ None.
 - Verified: `npm run check` 0/0/0; build succeeds; `/experience` at 1440px and in a 390px iframe: GPA and the new role render, no overflow; `/Ross-Champlin-Resume.pdf` returns 200 at 169,730 bytes (the new file). Nothing committed.
 - Ross confirmed Summer Camp Counselor ends Aug 2026 (the site is right). At his request the resume .docx in Downloads was edited ("June 2023 - Present" to "June 2023 - August 2026", the only change) and re-exported to PDF through Word; the new PDF replaced both the Downloads copy and [public/Ross-Champlin-Resume.pdf](public/Ross-Champlin-Resume.pdf). Still one page.
 - Same way, at Ross's request: the camp bullet's "Lead engaging activities" became "Led" (past job). Re-exported through Word (one page) and copied to Downloads and `public/`.
+
+### 2026-12-12 — Claude (Opus 5.5), orchestrator: tools and plates
+
+- Fresh clone on a new device: `npm ci`, `npm run check` 0/0/0, build OK. The "gitignored" originals (`src/content/RossChamplin2026Resume.pdf`, two `BallTux*.JPEG`) are present because they are still tracked; flagged to Ross again (repo is public; resume has his home address).
+- Ross: add Ollama, Cline, LM Studio Bionic, T3 Code, Docker to Home's "Tools I've used". Delegated to Codex. [tools.yaml](src/content/tools.yaml) is now 28 entries, renumbered: Docker after GitHub (13); Cline, T3 Code, Ollama, LM Studio Bionic after Claude Code (23–26). New SVGs in `src/content/logos/`: ollama (official repo `docs/ollama-logo.svg`, black recolored white), cline (cline.bot brand kit `BOT_DARK.svg`, white, unchanged), lm-studio-bionic (LM Studio's color icon SVG from lmstudio.ai brand assets; Bionic's own icon is only published as PNG), t3-code (pingdotgg/t3code `assets/prod/logo.svg`, unchanged, black tile with white T3), docker (docker.com brand `docker-mark-ether.svg`, the post-2026-rebrand mark, recolored to brand blue, see below). Sources added to the tools.yaml header.
+- Ross: remove the screenshot/logo placeholder plates from IdleShapes, yumyum.io, and Personal Site. Delegated to Antigravity: the `image` blocks are deleted (CRLF kept), so no plate renders, like BingMCP. Only NailsByGabs has a plate; MixTwin (hidden) keeps its `image`.
+- Verified by Claude: `npm run check` 0/0/0; build OK; no "placeholder" text in built Home or project pages; `/projects` and `/projects/idleshapes` at 1440px, tools block at 1440px and 390px: all 28 logos load and read on the dark ground, no overflow. Nothing committed.
+- Ross chose: Docker in blue (the official new mark filled `#475BFF`, docker.com's `--color-primary`; Docker publishes the new mark only in black), and keep the LM Studio icon for LM Studio Bionic.
+
+### 2026-12-12 — Claude (Opus 5.5), orchestrator: shorter project copy
+
+- Ross: shorten and humanize the project descriptions; they can stay technical, a little less is fine. Delegated to Cursor (Claude Opus 5.5). NailsByGabs, BingMCP, IdleShapes, yumyum.io, Personal Site: `problem` cut to 1–2 conversational sentences; body is a 2–3 sentence first-person intro plus 4 bullets (was 5). Body words: NailsByGabs 296→193, BingMCP 321→202, IdleShapes 266→182, yumyum.io 272→186, Personal Site 203→152. Summaries and all other fields unchanged; MixTwin untouched.
+- Cut or merged: NailsByGabs email bullet folded into Owner tools; BingMCP plug-in tools bullet; IdleShapes auras and Star Map bullet; yumyum.io 1,750-enemies performance bullet (the count stays in the intro); Personal Site Delivery bullet. yumyum.io's `problem` (Ross's own words) was shortened, not reworded in meaning.
+- Reviewed by Claude: every claim traced to the previous text (no new facts); per-file guardrails held (BingMCP credits the team, IdleShapes/NailsByGabs exclusions, no AI credit). `npm run check` 0/0/0; build OK; Home at 1440px (reduced motion forced, since headless screenshots freeze the intro animation mid-way) and `/projects` in a 390px iframe: renders, no overflow. Nothing committed.
+- Gotcha: headless Edge screenshots of Home taken without `--force-prefers-reduced-motion` show only the name and photo (the intro sequence has not run); that is not a bug.
+
+### 2026-12-12 — Claude (Opus 5.5), orchestrator: resume and photos
+
+- Ross approved the shorter project copy as is.
+- Ross: fine with the general resume (`src/content/RossChamplin2026Resume.pdf`) staying tracked in the public repo, after being reminded it has his home address. Not linked from the site. Stop flagging it.
+- Ross: does not want the BallTux photos in the repo. `git rm --cached src/content/BallTuxFull.JPEG src/content/BallTuxFullZoomedOut.JPEG` stages their removal (local files kept; `.gitignore` already lists them); Ross commits. They remain in git history unless it is rewritten.

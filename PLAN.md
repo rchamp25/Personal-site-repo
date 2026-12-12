@@ -52,7 +52,8 @@ Open:
 - [x] NailsByGabs logo on its plate (2026-10-03).
 - [x] IdleShapes added, third in Highlights (2026-10-03).
 - [x] yumyum.io added to Projects (2026-10-04).
-- [ ] Project images from Ross: BingMCP, IdleShapes, and yumyum.io screenshots, Personal Site logo (and MixTwin's screenshot if it returns).
+- [x] Placeholder plates removed from IdleShapes, yumyum.io, and Personal Site; images optional (2026-12-12).
+- [x] Home: five more tools (Docker, Cline, T3 Code, Ollama, LM Studio Bionic), 28 logos (2026-12-12).
 - [x] Home: "Tools I've used", 23 official logos (2026-10-03).
 - [x] NailsByGabs details, from Ross's write-up (2026-10-03).
 - [x] NailsByGabs link fixed: `https://nailsbygabs.org` (`.com` was a typo).

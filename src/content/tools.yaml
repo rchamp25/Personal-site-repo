@@ -8,6 +8,11 @@
 # otherwise Devicon (Java, Python, React, Visual Studio Code, Vim, RStudio),
 # Simple Icons in the brand color (Next.js, Roblox Studio, Claude Code, GitHub (white),
 # Vercel), or LobeHub Icons (OpenAI Codex).
+# Added 2026-12-12: Docker (docker.com, docker-mark-ether.svg, filled #475BFF, the site's brand blue),
+# Cline (cline.bot/brand, BOT_DARK.svg), T3 Code (pingdotgg/t3code,
+# assets/prod/logo.svg), Ollama (ollama/ollama, docs/ollama-logo.svg, white),
+# LM Studio Bionic (lmstudio.ai/brand, lm-studio-icon-color.svg; Bionic's
+# own icon was available only as a PNG).
 java:
   name: Java
   logo: ./logos/java.svg
@@ -56,47 +61,67 @@ github:
   name: GitHub
   logo: ./logos/github.svg
   order: 12
+docker:
+  name: Docker
+  logo: ./logos/docker.svg
+  order: 13
 vscode:
   name: Visual Studio Code
   logo: ./logos/vscode.svg
-  order: 13
+  order: 14
 vim:
   name: Vim
   logo: ./logos/vim.svg
-  order: 14
+  order: 15
 intellij-idea:
   name: IntelliJ IDEA
   logo: ./logos/intellij-idea.svg
-  order: 15
+  order: 16
 rstudio:
   name: RStudio
   logo: ./logos/rstudio.svg
-  order: 16
+  order: 17
 roblox-studio:
   name: Roblox Studio
   logo: ./logos/roblox-studio.svg
-  order: 17
+  order: 18
 antigravity:
   name: Google Antigravity
   logo: ./logos/antigravity.svg
-  order: 18
+  order: 19
 cursor:
   name: Cursor
   logo: ./logos/cursor.svg
-  order: 19
+  order: 20
 openai-codex:
   name: OpenAI Codex
   logo: ./logos/openai-codex.svg
-  order: 20
+  order: 21
 claude-code:
   name: Claude Code
   logo: ./logos/claude-code.svg
-  order: 21
+  order: 22
+cline:
+  name: Cline
+  logo: ./logos/cline.svg
+  order: 23
+t3-code:
+  name: T3 Code
+  logo: ./logos/t3-code.svg
+  order: 24
+ollama:
+  name: Ollama
+  logo: ./logos/ollama.svg
+  order: 25
+lm-studio-bionic:
+  name: LM Studio Bionic
+  logo: ./logos/lm-studio-bionic.svg
+  order: 26
 vercel:
   name: Vercel
   logo: ./logos/vercel.svg
-  order: 22
+  order: 27
 supabase:
   name: Supabase
   logo: ./logos/supabase.svg
-  order: 23
+  order: 28
