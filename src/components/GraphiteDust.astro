@@ -109,15 +109,20 @@
       // Height only grows, so a phone's sliding address bar does not
       // reallocate the canvas on every scroll.
       const h = Math.max(Math.round(box.height), height);
+      // Not laid out yet (hidden or prerendered tab): wait for a real size.
+      if (w === 0 || h === 0) return;
       if (w === width && h === height) return;
       const widthChanged = w !== width;
+      // A phone can report a short viewport on first load and the full one
+      // a moment later; respread the specks if the height jumps.
+      const heightJumped = h > height * 1.2;
       width = w;
       height = h;
       dpr = Math.min(devicePixelRatio || 1, 1.5);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (widthChanged || specks.length === 0) makeSpecks();
+      if (widthChanged || heightJumped || specks.length === 0) makeSpecks();
       maskDirty = true;
     };
 
@@ -242,6 +247,8 @@
 
     const start = () => {
       if (stopped || running || document.hidden || reduce.matches) return;
+      // A tab opened in the background may have had no size until now.
+      resize();
       running = true;
       lastTime = 0;
       warmup = 30;
@@ -266,10 +273,17 @@
 
     reduce.addEventListener("change", () => (reduce.matches ? still() : start()));
     document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
-    addEventListener("resize", () => {
+    const onResize = () => {
       resize();
       if (!running && !stopped) draw();
-    });
+    };
+    addEventListener("resize", onResize);
+    // Phones can settle the viewport (100lvh) after load without a window
+    // resize event; until then the bitmap is shorter than the box and the
+    // specks show stretched. Watch the canvas box itself.
+    new ResizeObserver(onResize).observe(canvas);
+    // Back/forward cache restores skip the script; re-measure then too.
+    addEventListener("pageshow", onResize);
     addEventListener(
       "scroll",
       () => {
